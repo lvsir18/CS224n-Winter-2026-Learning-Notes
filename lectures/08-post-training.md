@@ -13,7 +13,7 @@
 预训练只优化：
 
 ```math
-\max_\theta\sum_t\log P_\theta(x_t\mid x_{<t})
+\max_\theta\sum_t\log P_\theta(x_t\mid x_{\lt t})
 ```
 
 它学习“文本接下来是什么”，而不是“用户希望模型做什么”。Post-training 用行为数据重新塑造模型。
@@ -31,7 +31,7 @@
 \mathcal L_{\text{SFT}}
 =
 -\sum_{t\in \text{response}}
-\log\pi_\theta(y_t\mid x,y_{<t})
+\log\pi_\theta(y_t\mid x,y_{\lt t})
 ```
 
 SFT 教会对话格式、任务范式和指令遵循。
@@ -91,7 +91,7 @@ L=
 \mathbb E[
 \min(
 \rho_tA_t,
-\operatorname{clip}(\rho_t,1-\epsilon,1+\epsilon)A_t
+\mathrm{clip}(\rho_t,1-\epsilon,1+\epsilon)A_t
 )]
 ```
 

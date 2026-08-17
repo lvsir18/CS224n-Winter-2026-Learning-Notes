@@ -25,7 +25,7 @@
 训练简单 probe：
 
 ```math
-\hat y=\operatorname{softmax}(Wh+b)
+\hat y=\mathrm{softmax}(Wh+b)
 ```
 
 看属性是否能从 hidden state 中读出。

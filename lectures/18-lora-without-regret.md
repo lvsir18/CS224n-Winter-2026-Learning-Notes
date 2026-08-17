@@ -88,7 +88,7 @@ BA=0
 理论上：
 
 ```math
-\operatorname{rank}(\Delta W)\le r
+\mathrm{rank}(\Delta W)\le r
 ```
 
 若最佳任务更新 intrinsic rank 很高，过小 $r$ 会成为瓶颈；反之，过大 $r$ 会增加成本并削弱低秩正则化。

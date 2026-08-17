@@ -13,7 +13,7 @@
 模型提供：
 
 ```math
-P_\theta(x_t\mid x_{<t})
+P_\theta(x_t\mid x_{\lt t})
 ```
 
 最终输出取决于如何从该分布搜索或采样。
@@ -22,7 +22,7 @@ P_\theta(x_t\mid x_{<t})
 Greedy：
 
 ```math
-x_t=\arg\max_xP(x\mid x_{<t})
+x_t=\arg\max_xP(x\mid x_{\lt t})
 ```
 
 Beam Search 保留 $B$ 个前缀，按累计 log probability 排序。$B=1$ 时就是 greedy。
@@ -104,7 +104,7 @@ f(\text{training compute},\text{test compute})
 
 ```math
 r(x,y)=
-\mathbf1[\operatorname{verify}(y)=\text{correct}]
+\mathbf1[\mathrm{verify}(y)=\text{correct}]
 ```
 
 这使大规模 reasoning RL 成为可能。开放式写作则难以构造同样可靠的 reward。

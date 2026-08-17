@@ -83,7 +83,7 @@ generate
 数学、代码等任务可以：
 
 ```math
-r(y)=\mathbf1[\operatorname{verify}(y)]
+r(y)=\mathbf1[\mathrm{verify}(y)]
 ```
 
 这使 synthetic reasoning data + RL 形成自动闭环。

@@ -19,7 +19,7 @@ z_2=W_2h+b_2
 ```
 
 ```math
-\hat y=\operatorname{softmax}(z_2),\qquad
+\hat y=\mathrm{softmax}(z_2),\qquad
 \mathcal L=-\log \hat y_y
 ```
 
@@ -74,7 +74,7 @@ tanh：
 ReLU：
 
 ```math
-\operatorname{ReLU}(x)=\max(0,x)
+\mathrm{ReLU}(x)=\max(0,x)
 ```
 
 现代 Transformer 常用 GELU。关键不是记名字，而是理解激活函数决定非线性与梯度传播性质。

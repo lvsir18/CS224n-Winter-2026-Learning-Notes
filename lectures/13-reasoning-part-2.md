@@ -89,7 +89,7 @@ Importance ratio：
 ```math
 \rho^{clip}
 =
-\operatorname{clip}(\rho,1-\epsilon,1+\epsilon)
+\mathrm{clip}(\rho,1-\epsilon,1+\epsilon)
 ```
 
 其目的不是“让训练更保守”这么简单，而是防止少数高 ratio 样本支配梯度。

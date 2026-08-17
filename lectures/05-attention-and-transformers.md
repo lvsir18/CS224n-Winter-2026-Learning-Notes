@@ -31,9 +31,9 @@ Q=XW_Q,\quad K=XW_K,\quad V=XW_V
 
 ## 3. Scaled Dot-Product Attention
 ```math
-\operatorname{Attention}(Q,K,V)
+\mathrm{Attention}(Q,K,V)
 =
-\operatorname{softmax}
+\mathrm{softmax}
 \left(
 \frac{QK^\top}{\sqrt{d_k}}
 \right)V
@@ -54,12 +54,12 @@ S_{ij}=q_i^\top k_j
 M_{ij}=
 \begin{cases}
 0,&j\le i\\
--\infty,&j>i
+-\infty,&j\gt i
 \end{cases}
 ```
 
 ```math
-A=\operatorname{softmax}
+A=\mathrm{softmax}
 \left(
 \frac{QK^\top}{\sqrt{d_k}}+M
 \right)
@@ -68,12 +68,12 @@ A=\operatorname{softmax}
 ## 5. Multi-Head Attention
 ```math
 \text{head}_i=
-\operatorname{Attention}(XW_i^Q,XW_i^K,XW_i^V)
+\mathrm{Attention}(XW_i^Q,XW_i^K,XW_i^V)
 ```
 
 ```math
-\operatorname{MHA}(X)=
-\operatorname{Concat}(\text{head}_1,\dots,\text{head}_h)W_O
+\mathrm{MHA}(X)=
+\mathrm{Concat}(\text{head}_1,\dots,\text{head}_h)W_O
 ```
 
 多头允许模型在不同子空间学习不同关系。
@@ -108,7 +108,7 @@ Attention
 FFN：
 
 ```math
-\operatorname{FFN}(x)=W_2\phi(W_1x+b_1)+b_2
+\mathrm{FFN}(x)=W_2\phi(W_1x+b_1)+b_2
 ```
 
 Attention 负责 token 间通信；FFN 负责单位置通道变换。

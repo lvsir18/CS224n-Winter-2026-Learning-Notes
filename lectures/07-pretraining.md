@@ -27,7 +27,7 @@ GPT 类目标：
 ```math
 \mathcal L_{\text{CLM}}
 =
--\sum_t\log P(x_t\mid x_{<t})
+-\sum_t\log P(x_t\mid x_{\lt t})
 ```
 
 优点是训练与生成形式一致，天然适合自回归生成。
@@ -115,7 +115,7 @@ crawl
 简单 probe：
 
 ```math
-\hat y=\operatorname{softmax}(Wh+b)
+\hat y=\mathrm{softmax}(Wh+b)
 ```
 
 可用于测试 hidden state 中是否能线性读出某属性。

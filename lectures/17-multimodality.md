@@ -53,7 +53,7 @@ N=\frac{HW}{P^2}
 文本天然是离散 token：
 
 ```math
-x_t\sim P(x_t\mid x_{<t})
+x_t\sim P(x_t\mid x_{\lt t})
 ```
 
 图像可以：
@@ -76,7 +76,7 @@ x_t\sim P(x_t\mid x_{<t})
 ```math
 \mathcal L_{\text{LM}}
 =
--\sum_t\log P(x_t\mid x_{<t})
+-\sum_t\log P(x_t\mid x_{\lt t})
 ```
 
 图像 latent：
@@ -97,8 +97,8 @@ x_t\sim P(x_t\mid x_{<t})
 
 ```math
 h'=
-\operatorname{Attn}(h)+
-\operatorname{FFN}_{m}(h)
+\mathrm{Attn}(h)+
+\mathrm{FFN}_{m}(h)
 ```
 
 这种设计在“共享”与“专门化”之间折中。

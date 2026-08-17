@@ -16,7 +16,7 @@
 语言模型优化的是：
 
 ```math
-P_\theta(x_t\mid x_{<t})
+P_\theta(x_t\mid x_{\lt t})
 ```
 
 而不是：
@@ -100,7 +100,7 @@ AI 辅助可能带来：
 当大量用户依赖同一模型时，错误不再独立：
 
 ```math
-\operatorname{Corr}(\text{errors across users})\uparrow
+\mathrm{Corr}(\text{errors across users})\uparrow
 ```
 
 相关失败无法通过“多人平均”抵消，会形成系统性风险。

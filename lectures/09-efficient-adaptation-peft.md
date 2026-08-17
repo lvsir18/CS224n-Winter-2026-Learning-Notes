@@ -126,7 +126,7 @@ W_0+\frac{\alpha}{r}BA
 LoRA 假设的是：
 
 ```math
-\operatorname{rank}(\Delta W)\ll \min(d,k)
+\mathrm{rank}(\Delta W)\ll \min(d,k)
 ```
 
 不是“原始 $W_0$ 低秩”。

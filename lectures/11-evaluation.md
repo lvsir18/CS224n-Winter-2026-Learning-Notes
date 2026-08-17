@@ -28,7 +28,7 @@ Benchmark 的生命周期越来越短：
 
 ## 3. Accuracy / Exact Match
 ```math
-\operatorname{Acc}
+\mathrm{Acc}
 =
 \frac1N\sum_{i=1}^{N}
 \mathbf1[\hat y_i=y_i]

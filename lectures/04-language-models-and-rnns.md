@@ -20,7 +20,7 @@ P(x_{t+1}\mid x_{\le t})
 
 ```math
 P(x_{1:T})=
-\prod_{t=1}^{T}P(x_t\mid x_{<t})
+\prod_{t=1}^{T}P(x_t\mid x_{\lt t})
 ```
 
 训练目标：
@@ -28,14 +28,14 @@ P(x_{1:T})=
 ```math
 \mathcal L=
 -\sum_{t=1}^{T}
-\log P_\theta(x_t\mid x_{<t})
+\log P_\theta(x_t\mid x_{\lt t})
 ```
 
 ## 2. N-gram 的局限
 n-gram 近似：
 
 ```math
-P(x_t\mid x_{<t})
+P(x_t\mid x_{\lt t})
 \approx
 P(x_t\mid x_{t-n+1:t-1})
 ```
@@ -50,7 +50,7 @@ h_t=\tanh(W_hh_{t-1}+W_xx_t+b)
 ```math
 P(x_{t+1}\mid x_{\le t})
 =
-\operatorname{softmax}(W_oh_t)
+\mathrm{softmax}(W_oh_t)
 ```
 
 参数在时间步共享，理论上 $h_t$ 可以压缩整个历史。
@@ -72,10 +72,10 @@ x_t^{in}=\hat x_t
 
 ## 5. Perplexity
 ```math
-\operatorname{PPL}
+\mathrm{PPL}
 =
 \exp\left(
--\frac1T\sum_t\log P(x_t\mid x_{<t})
+-\frac1T\sum_t\log P(x_t\mid x_{\lt t})
 \right)
 ```
 
@@ -124,7 +124,7 @@ Encoder 把源句编码成状态，Decoder 自回归生成目标句：
 ```math
 P(y_{1:n}\mid x_{1:m})
 =
-\prod_tP(y_t\mid y_{<t},h^{enc})
+\prod_tP(y_t\mid y_{\lt t},h^{enc})
 ```
 
 固定长度瓶颈在长句中严重丢信息，这直接引出 Attention。

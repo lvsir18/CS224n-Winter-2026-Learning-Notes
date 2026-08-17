@@ -100,7 +100,7 @@ P_\theta(x\mid \ell)
 为防止高资源语言统治，可用：
 
 ```math
-p_\ell\propto n_\ell^\alpha,\quad0<\alpha<1
+p_\ell\propto n_\ell^\alpha,\quad0\lt \alpha\lt 1
 ```
 
 降低头部语言采样占比，提高低资源语言可见性。

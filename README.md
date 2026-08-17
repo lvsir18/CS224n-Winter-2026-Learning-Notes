@@ -100,7 +100,7 @@ Word2Vec / GloVe 的核心变化是：
 P(x_{1:T})
 =
 \prod_{t=1}^T
-P(x_t\mid x_{<t})
+P(x_t\mid x_{\lt t})
 ```
 
 RNN 使用 hidden state 压缩历史：
@@ -118,9 +118,9 @@ h_t=f(h_{t-1},x_t)
 Scaled Dot-Product Attention：
 
 ```math
-\operatorname{Attention}(Q,K,V)
+\mathrm{Attention}(Q,K,V)
 =
-\operatorname{softmax}
+\mathrm{softmax}
 \left(
 \frac{QK^\top}{\sqrt{d_k}}
 \right)V
@@ -140,7 +140,7 @@ Decoder-only LM 的核心目标：
 \mathcal L_{\text{CLM}}
 =
 -\sum_t
-\log P_\theta(x_t\mid x_{<t})
+\log P_\theta(x_t\mid x_{\lt t})
 ```
 
 大规模自监督学习使模型从：
@@ -350,7 +350,7 @@ P(o\mid c)
 P(x_{1:T})
 =
 \prod_{t=1}^T
-P(x_t\mid x_{<t})
+P(x_t\mid x_{\lt t})
 ```
 
 ### RNN
@@ -364,9 +364,9 @@ h_t
 ### Self-Attention
 
 ```math
-\operatorname{Attention}(Q,K,V)
+\mathrm{Attention}(Q,K,V)
 =
-\operatorname{softmax}
+\mathrm{softmax}
 \left(
 \frac{QK^\top}{\sqrt{d_k}}
 \right)V
