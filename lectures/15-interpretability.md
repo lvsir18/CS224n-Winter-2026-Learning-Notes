@@ -24,32 +24,32 @@
 ## 3. Probing
 训练简单 probe：
 
-$$
+```math
 \hat y=\operatorname{softmax}(Wh+b)
-$$
+```
 
 看属性是否能从 hidden state 中读出。
 
 关键区分：
 
-$$
+```math
 \text{information present}
 \neq
 \text{information causally used}
-$$
+```
 
 ## 4. Concept Activation Vector
 用 concept examples 与 counterexamples 在 activation space 训练线性方向：
 
-$$
+```math
 v_C
-$$
+```
 
 概念强度可近似：
 
-$$
+```math
 s_C(h)=v_C^\top h
-$$
+```
 
 这是 concept-level interpretability 的代表思路。
 
@@ -62,9 +62,9 @@ $$
 ## 6. Attention Is Not Explanation
 Attention map：
 
-$$
+```math
 A_{ij}
-$$
+```
 
 只是中间计算量。要建立因果解释，需要 intervention：
 - ablation；
@@ -86,11 +86,11 @@ $$
 ## 8. Faithfulness vs Comprehensibility
 解释通常存在 Pareto trade-off：
 
-$$
+```math
 \text{faithfulness}
 \leftrightarrow
 \text{human comprehensibility}
-$$
+```
 
 最简单的解释不一定忠实，最忠实的解释也可能过于复杂。
 

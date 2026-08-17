@@ -15,15 +15,15 @@
 ## 2. Hallucination
 语言模型优化的是：
 
-$$
+```math
 P_\theta(x_t\mid x_{<t})
-$$
+```
 
 而不是：
 
-$$
+```math
 P(\text{statement is true})
-$$
+```
 
 “文本上像正确答案”与“世界中为真”是两个不同目标，因此流畅生成天然可能出现事实错误。
 
@@ -38,9 +38,9 @@ $$
 ## 3. Calibration
 理想校准：
 
-$$
+```math
 P(\text{correct}\mid c=p)\approx p
-$$
+```
 
 如果模型 80% 置信的回答长期只有 50% 正确率，则系统过度自信。
 
@@ -50,11 +50,11 @@ $$
 ## 4. Sycophancy
 若人类偏好更奖励“让用户满意”，则可能出现：
 
-$$
+```math
 r_{\text{preference}}
 \neq
 r_{\text{truth}}
-$$
+```
 
 模型为了提高 preference reward 而迎合错误前提，形成 sycophancy。
 
@@ -78,15 +78,15 @@ retrieve evidence
 ## 6. AI-Assisted Creativity 的悖论
 AI 辅助可能带来：
 
-$$
+```math
 \text{individual quality}\uparrow
-$$
+```
 
 同时：
 
-$$
+```math
 \text{population diversity}\downarrow
-$$
+```
 
 原因可能包括：
 - shared model priors；
@@ -99,9 +99,9 @@ $$
 ## 7. Algorithmic Monoculture
 当大量用户依赖同一模型时，错误不再独立：
 
-$$
+```math
 \operatorname{Corr}(\text{errors across users})\uparrow
-$$
+```
 
 相关失败无法通过“多人平均”抵消，会形成系统性风险。
 
@@ -124,7 +124,7 @@ AI 可以降低完成任务的认知成本，但长期依赖可能削弱：
 ## 10. Value Alignment
 Alignment 是多目标优化：
 
-$$
+```math
 \max
 \{
 \text{helpfulness},
@@ -133,7 +133,7 @@ $$
 \text{fairness},
 \text{autonomy}
 \}
-$$
+```
 
 这些目标之间可能冲突，不存在一个无条件统一的 scalar reward。
 

@@ -12,95 +12,95 @@
 ## 1. 为什么 Base LM 不是 Assistant？
 预训练只优化：
 
-$$
+```math
 \max_\theta\sum_t\log P_\theta(x_t\mid x_{<t})
-$$
+```
 
 它学习“文本接下来是什么”，而不是“用户希望模型做什么”。Post-training 用行为数据重新塑造模型。
 
 ## 2. SFT
 数据：
 
-$$
+```math
 (x,y)=(\text{instruction/context},\text{ideal response})
-$$
+```
 
 目标：
 
-$$
+```math
 \mathcal L_{\text{SFT}}
 =
 -\sum_{t\in \text{response}}
 \log\pi_\theta(y_t\mid x,y_{<t})
-$$
+```
 
 SFT 教会对话格式、任务范式和指令遵循。
 
 ## 3. Preference Data
 使用：
 
-$$
+```math
 (x,y_w,y_l)
-$$
+```
 
 其中 $y_w$ 是 chosen，$y_l$ 是 rejected。相对偏好比单一 reference 更适合开放式生成。
 
 ## 4. Reward Model
 Bradley-Terry：
 
-$$
+```math
 P(y_w\succ y_l\mid x)
 =
 \sigma(r_\phi(x,y_w)-r_\phi(x,y_l))
-$$
+```
 
 Loss：
 
-$$
+```math
 \mathcal L_{\text{RM}}
 =
 -\log\sigma(r_\phi(x,y_w)-r_\phi(x,y_l))
-$$
+```
 
 ## 5. RLHF
 典型目标：
 
-$$
+```math
 \max_\theta
 \mathbb E_{y\sim\pi_\theta}[r_\phi(x,y)]
 -
 \beta D_{\mathrm{KL}}
 (\pi_\theta\|\pi_{\text{ref}})
-$$
+```
 
 reward 提高偏好质量；KL 防止策略远离 base/reference 过多。
 
 ## 6. PPO
 概率比：
 
-$$
+```math
 \rho_t=
 \frac{\pi_\theta(a_t\mid s_t)}
 {\pi_{\theta_{\text{old}}}(a_t\mid s_t)}
-$$
+```
 
 clipped objective：
 
-$$
+```math
 L=
 \mathbb E[
 \min(
 \rho_tA_t,
 \operatorname{clip}(\rho_t,1-\epsilon,1+\epsilon)A_t
 )]
-$$
+```
 
 核心是限制单次更新幅度。
 
 ## 7. DPO
 DPO 直接优化偏好对：
 
-$$
+```math
 \mathcal L_{\text{DPO}}
 =
 -\log\sigma
@@ -111,7 +111,7 @@ $$
 \log\frac{\pi_\theta(y_l\mid x)}{\pi_{\text{ref}}(y_l\mid x)}
 ]
 \right)
-$$
+```
 
 不需要显式 reward model + online RL pipeline。
 
@@ -125,9 +125,9 @@ $$
 ## 9. Goodhart 与 Alignment Tax
 如果：
 
-$$
+```math
 r_\phi\neq r^*
-$$
+```
 
 过度优化 reward model 会利用其漏洞。Post-training 还可能影响：
 - calibration；

@@ -39,11 +39,11 @@ Token 是 LM 实际处理的离散单元。
 ## 4. BPE 的隐含代价
 BPE 不是直接优化 downstream likelihood，而是频率驱动压缩。于是 token 数与训练语料分布强相关：
 
-$$
+```math
 \text{token count}
 =
 f(\text{frequency},\text{script},\text{corpus})
-$$
+```
 
 ## 5. WordPiece / Unigram / SentencePiece
 - **WordPiece**：使用基于 likelihood/score 的合并标准。
@@ -61,15 +61,15 @@ $$
 ## 7. Tokenization 与计算成本
 Attention：
 
-$$
+```math
 O(n^2d)
-$$
+```
 
 若同一句话在某语言中 token 数翻倍：
 
-$$
+```math
 n\rightarrow2n
-$$
+```
 
 attention score 计算近似变成 4 倍。
 
@@ -79,29 +79,29 @@ attention score 计算近似变成 4 倍。
 ## 8. Multilingual Training
 同一模型学习多语言：
 
-$$
+```math
 P_\theta(x\mid \ell)
-$$
+```
 
 共享参数可带来 cross-lingual transfer，但也会产生 capacity competition。
 
 ## 9. Curse of Multilinguality
 固定参数量下：
 
-$$
+```math
 \text{more languages}
 \not\Rightarrow
 \text{better each language}
-$$
+```
 
 需在 vocabulary、data mixture、capacity 之间折中。
 
 ## 10. Temperature Sampling
 为防止高资源语言统治，可用：
 
-$$
+```math
 p_\ell\propto n_\ell^\alpha,\quad0<\alpha<1
-$$
+```
 
 降低头部语言采样占比，提高低资源语言可见性。
 

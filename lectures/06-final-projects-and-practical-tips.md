@@ -68,15 +68,15 @@ Problem
 ## 5. Ablation
 若完整系统：
 
-$$
+```math
 M=A+B+C
-$$
+```
 
 应比较：
 
-$$
+```math
 M-A,\quad M-B,\quad M-C
-$$
+```
 
 Ablation 的目标是**机制归因**，不是单纯增加实验数量。
 
@@ -91,9 +91,9 @@ Ablation 的目标是**机制归因**，不是单纯增加实验数量。
 
 再统计：
 
-$$
+```math
 P(\text{error type}=k\mid \text{failure})
-$$
+```
 
 ## 7. 数据泄漏
 必须严格区分 train / dev / test。若反复根据 test 调参，test 已经变成新的 validation set。
@@ -128,9 +128,9 @@ LLM 时代还需关注：
 ## 10. 计算预算
 标准 attention：
 
-$$
+```math
 O(n^2d)
-$$
+```
 
 sequence length 加倍时，attention score 计算近似变成 4 倍。实验设计前先算预算，避免不可执行的超参数网格。
 

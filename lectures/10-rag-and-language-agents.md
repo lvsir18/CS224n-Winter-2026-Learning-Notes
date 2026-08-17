@@ -29,51 +29,51 @@ Query
 
 形式化：
 
-$$
+```math
 P(y\mid x)
 \approx
 \sum_{z\in\mathcal Z_k(x)}
 P_\eta(z\mid x)P_\theta(y\mid x,z)
-$$
+```
 
 ## 3. Sparse vs Dense Retrieval
 Dense retrieval：
 
-$$
+```math
 q=f_q(x),\qquad d=f_d(z)
-$$
+```
 
-$$
+```math
 s(x,z)=q^\top d
-$$
+```
 
 相比 BM25 等 sparse retrieval，它能匹配词面不同但语义相近的内容。
 
 ## 4. RAG Failure Decomposition
 可粗略写成：
 
-$$
+```math
 P(\text{correct})
 \approx
 P(\text{retrieve evidence})
 \times
 P(\text{use evidence correctly}\mid \text{retrieved})
-$$
+```
 
 失败可能来自 query、chunking、retriever、reranker 或 generator。
 
 ## 5. Agent
 轨迹：
 
-$$
+```math
 \tau=(o_0,a_0,o_1,a_1,\dots,o_T,a_T)
-$$
+```
 
 policy：
 
-$$
+```math
 a_t\sim\pi_\theta(a_t\mid h_t)
-$$
+```
 
 Agent 与普通 completion 的本质差别是：它会根据环境 observation 继续决策。
 
@@ -91,9 +91,9 @@ Thought
 ## 7. Function Calling
 工具集合：
 
-$$
+```math
 \mathcal T=\{(name_i,schema_i,fn_i)\}
-$$
+```
 
 模型生成结构化动作，执行后把结果放回 context。
 
@@ -125,9 +125,9 @@ Agent memory 可分：
 ## 10. Tree-of-Thought
 CoT 是单路径；ToT 维护搜索树：
 
-$$
+```math
 s=(x,z_1,\dots,z_i)
-$$
+```
 
 进行 generate → evaluate → search/backtrack。
 

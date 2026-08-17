@@ -12,28 +12,28 @@
 ## 1. LoRA 的数学结构
 给定预训练矩阵：
 
-$$
+```math
 W_0\in\mathbb R^{d\times k}
-$$
+```
 
 LoRA 只训练低秩更新：
 
-$$
+```math
 W=W_0+\Delta W
-$$
+```
 
-$$
+```math
 \Delta W=
 \frac{\alpha}{r}BA
-$$
+```
 
 其中：
 
-$$
+```math
 B\in\mathbb R^{d\times r},
 \qquad
 A\in\mathbb R^{r\times k}
-$$
+```
 
 ## 2. 为什么“Without Regret”？
 LoRA 常被当成资源不足时的妥协。更重要的问题是：
@@ -51,45 +51,45 @@ Full FT 除权重外还需要：
 
 LoRA 将自由参数从：
 
-$$
+```math
 dk
-$$
+```
 
 压缩到：
 
-$$
+```math
 r(d+k)
-$$
+```
 
 ## 4. 初始化
 常见做法：
 
-$$
+```math
 A\sim\mathcal N(0,\sigma^2),\qquad B=0
-$$
+```
 
 于是初始：
 
-$$
+```math
 BA=0
-$$
+```
 
 模型行为与 base model 完全一致。
 
 ## 5. $\alpha/r$ Scaling
-$$
+```math
 \Delta W=
 \frac{\alpha}{r}BA
-$$
+```
 
 这个 scaling 用于控制不同 rank 下的更新幅度，使 rank 与有效步长部分解耦。
 
 ## 6. Rank
 理论上：
 
-$$
+```math
 \operatorname{rank}(\Delta W)\le r
-$$
+```
 
 若最佳任务更新 intrinsic rank 很高，过小 $r$ 会成为瓶颈；反之，过大 $r$ 会增加成本并削弱低秩正则化。
 
@@ -106,26 +106,26 @@ $$
 ## 8. Full FT vs LoRA
 Full FT：
 
-$$
+```math
 \Delta W\in\mathbb R^{d\times k}
-$$
+```
 
 LoRA：
 
-$$
+```math
 \Delta W=BA
-$$
+```
 
 后者引入低秩 inductive bias，可能降低过拟合与 forgetting，也可能限制复杂适配。
 
 ## 9. Merge
 训练后：
 
-$$
+```math
 W_{\text{merged}}
 =
 W_0+\frac{\alpha}{r}BA
-$$
+```
 
 可以直接部署，不需要额外 LoRA 线性层。
 
@@ -134,24 +134,24 @@ $$
 ## 10. Adapter Composition
 简单相加：
 
-$$
+```math
 W'=W_0+\Delta W_1+\Delta W_2
-$$
+```
 
 不保证两个能力线性叠加，因为更新子空间可能冲突。因此 adapter merging / routing 本身也是研究问题。
 
 ## 11. QLoRA
 冻结量化 base：
 
-$$
+```math
 Q(W_0)
-$$
+```
 
 训练高精度 LoRA：
 
-$$
+```math
 h=Q(W_0)x+BAx
-$$
+```
 
 这进一步降低 base model 显存占用。
 

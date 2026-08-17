@@ -23,11 +23,11 @@
 ### Modular / Dual Encoder
 不同模态独立编码，在共享空间对齐：
 
-$$
+```math
 s(i,t)=
 \frac{f_I(i)^\top f_T(t)}
 {\|f_I(i)\|\|f_T(t)\|}
-$$
+```
 
 适合 retrieval / matching。
 
@@ -43,18 +43,18 @@ $$
 
 若图像大小 $H\times W$，patch 大小 $P\times P$：
 
-$$
+```math
 N=\frac{HW}{P^2}
-$$
+```
 
 视觉 token 数直接影响 context 和 attention 成本。
 
 ## 4. Discrete vs Continuous Generation
 文本天然是离散 token：
 
-$$
+```math
 x_t\sim P(x_t\mid x_{<t})
-$$
+```
 
 图像可以：
 - 离散化成 image tokens 做 autoregressive generation；
@@ -63,43 +63,43 @@ $$
 ## 5. Transfusion 式混合目标
 课程材料强调把两种目标放入同一 Transformer：
 
-$$
+```math
 \mathcal L
 =
 \mathcal L_{\text{LM}}
 +
 \lambda\mathcal L_{\text{diffusion}}
-$$
+```
 
 文本：
 
-$$
+```math
 \mathcal L_{\text{LM}}
 =
 -\sum_t\log P(x_t\mid x_{<t})
-$$
+```
 
 图像 latent：
 
-$$
+```math
 \mathcal L_{\text{diff}}
 =
 \mathbb E_{t,\epsilon}
 \left[
 \|\epsilon-\epsilon_\theta(z_t,t,c)\|^2
 \right]
-$$
+```
 
 关键点是：**统一 backbone 不意味着所有模态必须共享同一种输出分布。**
 
 ## 6. Mixture-of-Transformers 思路
 共享 attention 负责跨模态通信，模态专属 FFN 处理特有特征：
 
-$$
+```math
 h'=
 \operatorname{Attn}(h)+
 \operatorname{FFN}_{m}(h)
-$$
+```
 
 这种设计在“共享”与“专门化”之间折中。
 
@@ -124,11 +124,11 @@ VLM 可能描述图中不存在的对象，原因包括：
 
 因此要区分：
 
-$$
+```math
 \text{linguistic plausibility}
 \quad\text{vs}\quad
 \text{visual faithfulness}
-$$
+```
 
 ## 10. 多模态评估
 至少考虑：

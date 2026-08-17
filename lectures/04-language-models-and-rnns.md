@@ -12,120 +12,120 @@
 ## 1. Language Modeling
 预测下一个 token：
 
-$$
+```math
 P(x_{t+1}\mid x_{\le t})
-$$
+```
 
 链式分解：
 
-$$
+```math
 P(x_{1:T})=
 \prod_{t=1}^{T}P(x_t\mid x_{<t})
-$$
+```
 
 训练目标：
 
-$$
+```math
 \mathcal L=
 -\sum_{t=1}^{T}
 \log P_\theta(x_t\mid x_{<t})
-$$
+```
 
 ## 2. N-gram 的局限
 n-gram 近似：
 
-$$
+```math
 P(x_t\mid x_{<t})
 \approx
 P(x_t\mid x_{t-n+1:t-1})
-$$
+```
 
 上下文固定、数据稀疏、无法共享相似上下文的统计强度。
 
 ## 3. Vanilla RNN
-$$
+```math
 h_t=\tanh(W_hh_{t-1}+W_xx_t+b)
-$$
+```
 
-$$
+```math
 P(x_{t+1}\mid x_{\le t})
 =
 \operatorname{softmax}(W_oh_t)
-$$
+```
 
 参数在时间步共享，理论上 $h_t$ 可以压缩整个历史。
 
 ## 4. Teacher Forcing 与 Exposure Bias
 训练输入真实 token：
 
-$$
+```math
 x_t^{in}=x_t^{gold}
-$$
+```
 
 推理只能输入模型自己的输出：
 
-$$
+```math
 x_t^{in}=\hat x_t
-$$
+```
 
 训练/推理分布不一致形成 exposure bias。
 
 ## 5. Perplexity
-$$
+```math
 \operatorname{PPL}
 =
 \exp\left(
 -\frac1T\sum_t\log P(x_t\mid x_{<t})
 \right)
-$$
+```
 
 > [!IMPORTANT]
 > 不同 tokenizer 下的 PPL 不能直接公平比较。
 
 ## 6. BPTT 与梯度消失/爆炸
-$$
+```math
 \frac{\partial h_t}{\partial h_k}
 =
 \prod_{i=k+1}^{t}
 \frac{\partial h_i}{\partial h_{i-1}}
-$$
+```
 
 矩阵连乘导致远距离梯度指数衰减或增长。
 
 Gradient clipping：
 
-$$
+```math
 g\leftarrow
 g\cdot\min\left(1,\frac{\tau}{\|g\|}\right)
-$$
+```
 
 ## 7. LSTM
-$$
+```math
 f_t=\sigma(W_f[x_t,h_{t-1}]+b_f)
-$$
-$$
+```
+```math
 i_t=\sigma(W_i[x_t,h_{t-1}]+b_i)
-$$
-$$
+```
+```math
 \tilde c_t=\tanh(W_c[x_t,h_{t-1}]+b_c)
-$$
-$$
+```
+```math
 c_t=f_t\odot c_{t-1}+i_t\odot\tilde c_t
-$$
-$$
+```
+```math
 h_t=o_t\odot\tanh(c_t)
-$$
+```
 
 核心是 cell state 的**加性更新**，给长期梯度提供更平滑路径。
 
 ## 8. Seq2Seq
 Encoder 把源句编码成状态，Decoder 自回归生成目标句：
 
-$$
+```math
 P(y_{1:n}\mid x_{1:m})
 =
 \prod_tP(y_t\mid y_{<t},h^{enc})
-$$
+```
 
 固定长度瓶颈在长句中严重丢信息，这直接引出 Attention。
 

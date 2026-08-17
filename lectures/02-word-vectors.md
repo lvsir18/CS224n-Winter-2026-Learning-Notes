@@ -18,9 +18,9 @@
 ## 1. 从 one-hot 到 distributed representation
 one-hot 向量：
 
-$$
+```math
 x_w\in\mathbb R^{|V|}
-$$
+```
 
 任意不同词都正交，因此不能表达 `cat` 与 `dog` 比 `cat` 与 `democracy` 更相似。
 
@@ -29,18 +29,18 @@ $$
 ## 2. Skip-gram
 给定中心词 $c$，预测上下文词 $o$：
 
-$$
+```math
 P(o\mid c)=
 \frac{\exp(u_o^\top v_c)}
 {\sum_{w\in V}\exp(u_w^\top v_c)}
-$$
+```
 
 窗口目标：
 
-$$
+```math
 J=-\sum_t\sum_{-m\le j\le m,j\ne0}
 \log P(w_{t+j}\mid w_t)
-$$
+```
 
 其梯度直觉是：
 - 把中心词向量拉向真实上下文；
@@ -49,18 +49,18 @@ $$
 ## 3. Negative Sampling
 Full softmax 每次需要遍历整个词表，代价高。Negative Sampling 改成二分类：
 
-$$
+```math
 \log\sigma(u_o^\top v_c)+
 \sum_{k=1}^{K}
 \mathbb E_{w_k\sim P_n}
 \log\sigma(-u_{w_k}^\top v_c)
-$$
+```
 
 常用噪声分布：
 
-$$
+```math
 P_n(w)\propto f(w)^{3/4}
-$$
+```
 
 它减少超高频词的统治，同时保留真实频率结构。
 
@@ -73,29 +73,29 @@ $$
 ## 5. GloVe
 设 $X_{ij}$ 为词 $i,j$ 的共现次数：
 
-$$
+```math
 J=\sum_{i,j}f(X_{ij})
 \left(
 w_i^\top\tilde w_j+b_i+\tilde b_j-\log X_{ij}
 \right)^2
-$$
+```
 
 GloVe 让向量点积拟合 log co-occurrence，把局部 embedding 学习与全局统计结合起来。
 
 ## 6. 词类比
 经典几何关系：
 
-$$
+```math
 v_{\text{king}}-v_{\text{man}}+v_{\text{woman}}
 \approx v_{\text{queen}}
-$$
+```
 
 求解常用余弦相似度：
 
-$$
+```math
 d^*=\arg\max_d
 \cos(v_d,v_b-v_a+v_c)
-$$
+```
 
 > [!WARNING]
 > 这反映 embedding 的几何规律，不等价于严格符号逻辑推理。
@@ -109,9 +109,9 @@ $$
 
 后续 contextual representation 改为：
 
-$$
+```math
 h_t=f_\theta(x_{1:T},t)
-$$
+```
 
 即同一 token 在不同上下文中拥有不同表示。
 

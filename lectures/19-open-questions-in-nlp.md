@@ -12,13 +12,13 @@
 ## 1. Brute-Force Scaling 的边界
 过去常见经验：
 
-$$
+```math
 \text{more data}+
 \text{more parameters}+
 \text{more compute}
 \Rightarrow
 \text{better model}
-$$
+```
 
 但高质量自然数据、硬件、能源与训练预算都有限。问题转向：**下一阶段应该扩展什么？**
 
@@ -32,18 +32,18 @@ $$
 
 因此关注点从 data quantity 转向：
 
-$$
+```math
 \text{quality}+
 \text{diversity}+
 \text{curriculum}
-$$
+```
 
 ## 3. Synthetic Data
 模型生成训练样本：
 
-$$
+```math
 x_{\text{syn}}\sim q_\phi(x)
-$$
+```
 
 优势：
 - 定向补充稀缺任务；
@@ -59,10 +59,10 @@ $$
 ## 4. Smart Data Selection
 理想目标是优先训练高 information gain 样本：
 
-$$
+```math
 x^*=
 \arg\max_x \Delta\mathcal I(\theta;x)
-$$
+```
 
 实际可通过 uncertainty、gradient diversity、novelty、difficulty 等近似。
 
@@ -82,9 +82,9 @@ generate
 ## 6. Verifiable Rewards
 数学、代码等任务可以：
 
-$$
+```math
 r(y)=\mathbf1[\operatorname{verify}(y)]
-$$
+```
 
 这使 synthetic reasoning data + RL 形成自动闭环。
 
@@ -93,9 +93,9 @@ $$
 ## 7. Transformer 之后？
 标准 attention：
 
-$$
+```math
 O(n^2)
-$$
+```
 
 推动：
 - sparse attention；
@@ -127,9 +127,9 @@ planner
 ## 9. Long-Horizon Credit Assignment
 Agent 可能数十步后才得到最终 reward。如何把 reward 归因到早期动作，是：
 
-$$
+```math
 \text{credit assignment}
-$$
+```
 
 Outcome reward 方差大；process reward 又可能限制探索。
 
@@ -142,22 +142,22 @@ Outcome reward 方差大；process reward 又可能限制探索。
 
 不仅输出 $y$，还应有可靠的：
 
-$$
+```math
 P(\text{answer correct}\mid x)
-$$
+```
 
 ## 11. Diversity vs Optimization
 若只优化：
 
-$$
+```math
 \max \mathbb E[r(y)]
-$$
+```
 
 可能压低：
 
-$$
+```math
 H(P(y\mid x))
-$$
+```
 
 即输出多样性。如何同时提高平均质量并保护文化、认知与表达多样性，是重要开放问题。
 
@@ -172,9 +172,9 @@ $$
 ## 13. Efficiency as a First-Class Objective
 真实 utility 更像：
 
-$$
+```math
 U=f(\text{quality},\text{latency},\text{memory},\text{energy},\text{cost})
-$$
+```
 
 未来模型不应只追求 accuracy。
 

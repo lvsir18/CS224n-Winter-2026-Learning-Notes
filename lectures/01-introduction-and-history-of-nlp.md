@@ -17,9 +17,9 @@
 ## 1. 语言建模的统一概率视角
 语言序列 $x_{1:T}$ 可以由概率链式法则分解：
 
-$$
+```math
 P(x_{1:T})=\prod_{t=1}^{T}P(x_t\mid x_{<t})
-$$
+```
 
 这条公式后来会直接变成现代 autoregressive LM 的训练目标。现代 NLP 的关键转变是：不再手写所有语言规则，而是让模型从数据中学习条件分布。
 
@@ -30,18 +30,18 @@ $$
 ### 2.2 Statistical NLP
 把任务写成概率推断：
 
-$$
+```math
 \hat y=\arg\max_y P(y\mid x)
-$$
+```
 
 典型方法包括 n-gram、HMM、CRF、统计机器翻译。关键思想是“从数据估计规则”。
 
 ### 2.3 Neural NLP / Foundation Models
 神经网络进一步把 feature engineering 也交给模型：
 
-$$
+```math
 h=f_\theta(x),\qquad \hat y=g_\theta(h)
-$$
+```
 
 进入预训练时代后，范式变为：
 

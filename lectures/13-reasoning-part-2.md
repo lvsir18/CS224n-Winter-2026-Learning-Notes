@@ -12,9 +12,9 @@
 ## 1. 为什么自回归生成慢？
 标准 Decoder：
 
-$$
+```math
 x_t\rightarrow x_{t+1}\rightarrow x_{t+2}
-$$
+```
 
 token 维度串行。大模型每生成一个 token 都要读取大量权重，常受 memory bandwidth 限制。
 
@@ -29,10 +29,10 @@ Target: ✓  ✓  ✓  ✗
 
 接受概率：
 
-$$
+```math
 \alpha(x)=
 \min\left(1,\frac{q(x)}{p(x)}\right)
-$$
+```
 
 若拒绝，则从修正分布重采样。
 
@@ -43,11 +43,11 @@ $$
 target model 一次 forward 可以并行评估多个 draft positions。若平均每次接受 $a$ 个 token，就把“一次大模型调用生成 1 token”变成“一次调用批准多个 token”。
 
 ## 4. Acceptance Rate
-$$
+```math
 A=
 \frac{\text{accepted draft tokens}}
 {\text{proposed draft tokens}}
-$$
+```
 
 draft 太弱：$A$ 低。  
 draft 太强：自身推理成本高。
@@ -65,32 +65,32 @@ draft 太强：自身推理成本高。
 ## 7. Off-policy Drift
 RL 数据可能来自旧策略：
 
-$$
+```math
 \pi_{\text{old}}
-$$
+```
 
 当前更新策略是：
 
-$$
+```math
 \pi_\theta
-$$
+```
 
 Importance ratio：
 
-$$
+```math
 \rho=
 \frac{\pi_\theta(a\mid s)}
 {\pi_{\text{old}}(a\mid s)}
-$$
+```
 
 两者差异太大时，ratio 方差会爆炸。
 
 ## 8. PPO Clipping
-$$
+```math
 \rho^{clip}
 =
 \operatorname{clip}(\rho,1-\epsilon,1+\epsilon)
-$$
+```
 
 其目的不是“让训练更保守”这么简单，而是防止少数高 ratio 样本支配梯度。
 
@@ -104,13 +104,13 @@ hard → long reasoning + search + verification
 
 目标常不是最大化 accuracy，而是：
 
-$$
+```math
 \max
 \frac{\text{quality gain}}{\text{extra compute}}
-$$
+```
 
 ## 10. Generator + Verifier
-$$
+```math
 \text{generator}
 \rightarrow
 \{y_1,\dots,y_K\}
@@ -118,7 +118,7 @@ $$
 \text{verifier}
 \rightarrow
 y^*
-$$
+```
 
 Verifier 可以是 unit test、symbolic checker、reward model 或另一个 LM。
 

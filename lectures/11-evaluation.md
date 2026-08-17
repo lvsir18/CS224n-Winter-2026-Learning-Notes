@@ -27,24 +27,24 @@ Benchmark 的生命周期越来越短：
 - **Usefulness**：真实用户是否受益。
 
 ## 3. Accuracy / Exact Match
-$$
+```math
 \operatorname{Acc}
 =
 \frac1N\sum_{i=1}^{N}
 \mathbf1[\hat y_i=y_i]
-$$
+```
 
 适合有唯一答案的任务，但无法衡量开放式回答质量。
 
 ## 4. Precision / Recall / F1
-$$
+```math
 P=\frac{TP}{TP+FP},\qquad
 R=\frac{TP}{TP+FN}
-$$
+```
 
-$$
+```math
 F_1=\frac{2PR}{P+R}
-$$
+```
 
 适合抽取、分类、检索等任务。
 
@@ -67,18 +67,18 @@ BLEU 更强调 n-gram precision，ROUGE 常强调 recall。它们的根本局限
 ## 7. Annotation Artifacts
 若标签与某些表面 pattern 偶然相关，模型可能学习：
 
-$$
+```math
 P(y\mid \text{artifact})
-$$
+```
 
 而不是我们想测的能力。
 
 ## 8. LLM-as-a-Judge
 Judge：
 
-$$
+```math
 J(x,y_a,y_b)\rightarrow\{a,b,tie\}
-$$
+```
 
 优势是可扩展、适合开放文本；风险包括：
 - position bias；
@@ -103,9 +103,9 @@ $$
 ## 10. Calibration
 理想状态：
 
-$$
+```math
 P(\text{correct}\mid \text{confidence}=p)\approx p
-$$
+```
 
 高 accuracy 但极度过度自信的模型，在高风险领域仍然不可靠。
 
@@ -114,9 +114,9 @@ $$
 
 可以抽象：
 
-$$
+```math
 m=g(c)+\epsilon
-$$
+```
 
 持续最大化 $m$ 可能利用噪声项 $\epsilon$，而不真正提升 latent capability $c$。
 

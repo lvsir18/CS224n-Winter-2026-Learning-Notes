@@ -68,9 +68,9 @@ flowchart LR
 
 Word2Vec / GloVe 的核心变化是：
 
-$$
+```math
 \text{symbol} \longrightarrow \text{continuous vector space}
-$$
+```
 
 语义关系开始可以由向量距离、点积和方向表达。
 
@@ -80,11 +80,11 @@ $$
 
 深度学习训练的底层机制是：
 
-$$
+```math
 \theta
 \leftarrow
 \theta-\eta\nabla_\theta \mathcal L
-$$
+```
 
 而反向传播本质上是 **计算图上的链式法则**。
 
@@ -96,18 +96,18 @@ $$
 
 语言模型使用概率链式分解：
 
-$$
+```math
 P(x_{1:T})
 =
 \prod_{t=1}^T
 P(x_t\mid x_{<t})
-$$
+```
 
 RNN 使用 hidden state 压缩历史：
 
-$$
+```math
 h_t=f(h_{t-1},x_t)
-$$
+```
 
 但顺序计算与长距离梯度传播成为结构性瓶颈。
 
@@ -117,14 +117,14 @@ $$
 
 Scaled Dot-Product Attention：
 
-$$
+```math
 \operatorname{Attention}(Q,K,V)
 =
 \operatorname{softmax}
 \left(
 \frac{QK^\top}{\sqrt{d_k}}
 \right)V
-$$
+```
 
 它可以理解为一个 **可微的、基于内容的软检索机制**。
 
@@ -136,12 +136,12 @@ Transformer 进一步移除 recurrence，使序列位置能够高度并行训练
 
 Decoder-only LM 的核心目标：
 
-$$
+```math
 \mathcal L_{\text{CLM}}
 =
 -\sum_t
 \log P_\theta(x_t\mid x_{<t})
-$$
+```
 
 大规模自监督学习使模型从：
 
@@ -191,18 +191,18 @@ Instruction-following Assistant
 
 LoRA 假设任务适配所需的权重更新近似低秩：
 
-$$
+```math
 W
 =
 W_0+
 \frac{\alpha}rBA
-$$
+```
 
 其中：
 
-$$
+```math
 r\ll \min(d,k)
-$$
+```
 
 因此无需更新全部参数，就可以完成 domain / task adaptation。
 
@@ -232,9 +232,9 @@ Observation
 
 现代语言系统逐渐从单纯的：
 
-$$
+```math
 x\rightarrow y
-$$
+```
 
 演化为具备 **memory、retrieval、tools、verification 与 environment interaction** 的闭环系统。
 
@@ -244,7 +244,7 @@ $$
 
 模型质量不是一个数字，而是多维向量：
 
-$$
+```math
 \text{Model Quality}
 =
 (
@@ -254,7 +254,7 @@ $$
 \text{Efficiency},
 \text{Usefulness}
 )
-$$
+```
 
 Benchmark contamination、LLM-as-a-Judge bias、calibration 与 Goodhart's Law 都让现代评估越来越困难。
 
@@ -278,14 +278,14 @@ Adaptive Test-Time Compute
 
 因此能力可以粗略理解为：
 
-$$
+```math
 \text{Performance}
 =
 f(
 \text{training compute},
 \text{test-time compute}
 )
-$$
+```
 
 ---
 
@@ -329,62 +329,62 @@ next-token prediction 不等于 instruction following，因此需要 SFT 与 pre
 
 ### Skip-gram
 
-$$
+```math
 P(o\mid c)
 =
 \frac{\exp(u_o^\top v_c)}
 {\sum_{w\in V}\exp(u_w^\top v_c)}
-$$
+```
 
 ### Cross Entropy
 
-$$
+```math
 \mathcal L
 =
 -\sum_i y_i\log p_i
-$$
+```
 
 ### Language Modeling
 
-$$
+```math
 P(x_{1:T})
 =
 \prod_{t=1}^T
 P(x_t\mid x_{<t})
-$$
+```
 
 ### RNN
 
-$$
+```math
 h_t
 =
 \tanh(W_hh_{t-1}+W_xx_t+b)
-$$
+```
 
 ### Self-Attention
 
-$$
+```math
 \operatorname{Attention}(Q,K,V)
 =
 \operatorname{softmax}
 \left(
 \frac{QK^\top}{\sqrt{d_k}}
 \right)V
-$$
+```
 
 ### LoRA
 
-$$
+```math
 \Delta W=BA
-$$
+```
 
-$$
+```math
 W=W_0+\frac{\alpha}rBA
-$$
+```
 
 ### DPO
 
-$$
+```math
 \mathcal L_{\text{DPO}}
 =
 -\log\sigma
@@ -396,7 +396,7 @@ $$
 \log\frac{\pi_\theta(y_l\mid x)}{\pi_{ref}(y_l\mid x)}
 \right]
 \right)
-$$
+```
 
 ---
 

@@ -24,23 +24,23 @@ Large unlabeled corpus
 ## 2. Causal Language Modeling
 GPT 类目标：
 
-$$
+```math
 \mathcal L_{\text{CLM}}
 =
 -\sum_t\log P(x_t\mid x_{<t})
-$$
+```
 
 优点是训练与生成形式一致，天然适合自回归生成。
 
 ## 3. Masked Language Modeling
 BERT 类随机遮盖 token：
 
-$$
+```math
 \mathcal L_{\text{MLM}}
 =
 -\sum_{t\in M}
 \log P(x_t\mid x_{\setminus M})
-$$
+```
 
 每个被预测位置可以利用左右双向上下文，因此擅长表示学习。
 
@@ -59,22 +59,22 @@ T5 类把连续 span 替换成 sentinel token，再由 decoder 生成缺失内�
 ## 5. Fine-tuning
 给预训练起点 $\theta_0$：
 
-$$
+```math
 \theta^*
 =
 \arg\min_\theta
 \sum_{(x,y)\in D}
 \mathcal L_{\text{task}}(x,y;\theta)
-$$
+```
 
 预训练使优化从更好的参数区域出发，因此通常具有更高样本效率。
 
 ## 6. In-Context Learning
 ICL 不更新参数：
 
-$$
+```math
 P(y\mid x_1,y_1,\dots,x_k,y_k,x)
-$$
+```
 
 差别：
 
@@ -86,13 +86,13 @@ $$
 ## 7. Scaling Laws
 经验上 loss 与参数量、数据量呈近似幂律：
 
-$$
+```math
 L(N)\approx L_\infty+aN^{-\alpha}
-$$
+```
 
-$$
+```math
 L(D)\approx L_\infty+bD^{-\beta}
-$$
+```
 
 真正的问题是 **compute-optimal scaling**：参数、数据和训练计算必须匹配，而不是单独把模型做大。
 
@@ -114,9 +114,9 @@ crawl
 ## 9. Probing
 简单 probe：
 
-$$
+```math
 \hat y=\operatorname{softmax}(Wh+b)
-$$
+```
 
 可用于测试 hidden state 中是否能线性读出某属性。
 
